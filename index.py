@@ -1,11 +1,14 @@
-import datetime;
-datetime = '2024 2022'
+import requests
 
-my_list = ['ali', 1, False, 'yus', 12]
-my_list.insert(3, "Umid")
-my_list
-print(my_list)
+# We need coordinates to get weather data
+latitude = 48.85   # Paris latitude
+longitude = 2.35   # Paris longitude
 
-def greet():
-    print('salom')
-greet()
+# Build the API URL with our parameters
+url = f"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m"
+
+# Make the request
+response = requests.get(url)
+data = response.json()
+
+print(data)
