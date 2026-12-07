@@ -29,3 +29,32 @@ prod_config = APIConfig(api_key="sk-prod-key", model="gpt-4", max_tokens=1000)
 print(dev_config.model)        # gpt-3.5-turbo
 print(prod_config.model)       # gpt-4
 print(prod_config.max_tokens)  # 1000
+
+
+#--------------------------
+
+class DataValidator:
+    def __init__(self):
+        self.errors = []
+    def validate_email(self, email):
+        if "@" not in email:
+            self.errors.append(f"Invalid email:{email}")
+            return False
+        return True
+
+    def validate_age(self, age):
+        if age < 0 or age > 150:
+            self.errors.append(f"Invalid age: {age}")
+            return False
+        return True
+
+    def get_errors(self):
+        return self.errors
+
+
+validator = DataValidator()
+
+validator.validate_email(email='bad-email')
+validator.validate_age(age=200)
+
+print(validator.get_errors())
