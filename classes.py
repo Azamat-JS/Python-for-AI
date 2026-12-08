@@ -58,3 +58,5 @@ validator.validate_email(email='bad-email')
 validator.validate_age(age=200)
 
 print(validator.get_errors())
+
+# 4:30
